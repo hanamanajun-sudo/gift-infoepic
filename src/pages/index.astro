@@ -11,6 +11,15 @@ const guides = await getGiftGuides();
 const sorted = [...guides].sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
 const featured = sorted.slice(0, 12);
 
+// ── 크리스마스 시즌 영역 (2026-12-25까지) ──
+// 정적 빌드라 빌드 시점 분기만으로는 12/26에 안 내려간다. 빌드에서 한 번 거르고,
+// 이미 배포된 HTML은 아래 is:inline 스크립트가 브라우저 시각으로 한 번 더 지운다.
+const XMAS_END = '2026-12-26T00:00:00+09:00';
+const xmasGuides = ['크리스마스-선물', '아이-크리스마스-선물', '3만원이하-선물']
+  .map(slug => guides.find(g => g.slug === slug))
+  .filter(g => g !== undefined);
+const showXmas = Date.now() < Date.parse(XMAS_END) && xmasGuides.length > 0;
+
 const quickLinks = [
   { label: '13세 여아 선물', href: '/선물/13세-여자아이-생일선물/' },
   { label: '남자친구 선물', href: '/선물/남자친구-생일선물/' },
@@ -66,6 +75,36 @@ const jsonLd = {
         </div>
       </div>
     </section>
+
+    <!-- ── 크리스마스 시즌 ── -->
+    {showXmas && (
+      <section class="section xmas-section" id="xmas-season" data-end={XMAS_END} aria-labelledby="xmas-heading">
+        <div class="container">
+          <div class="section-header xmas-header">
+            <h2 class="section-title" id="xmas-heading">
+              <span aria-hidden="true">🎄</span>
+              2026 크리스마스 선물
+            </h2>
+            <a
+              href="/상황/크리스마스/"
+              class="section-more"
+              onclick="gtag('event','internal_link',{'from':'home','to':'상황/크리스마스','position':'home-xmas-more'})"
+            >크리스마스 가이드 전체 보기 →</a>
+          </div>
+          <div class="guide-grid">
+            {xmasGuides.map(guide => (
+              <GiftCard guide={guide} from="home" position="home-xmas" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    <script is:inline>
+      (function () {
+        var s = document.getElementById('xmas-season');
+        if (s && Date.now() >= Date.parse(s.getAttribute('data-end'))) s.remove();
+      })();
+    </script>
 
     <!-- ── 카테고리 탭 ── -->
     <section class="section">
@@ -299,6 +338,10 @@ const jsonLd = {
     margin-bottom: var(--space-4);
     margin-top: var(--space-1);
   }
+
+  /* ── 크리스마스 시즌 ── */
+  .xmas-section { border-bottom: 1px solid var(--color-border-subtle); }
+  .xmas-header { flex-wrap: wrap; gap: var(--space-2); }
 
   /* ── 가이드 그리드 ── */
   .guide-grid {
