@@ -6,6 +6,8 @@ import { h2, h3, p, bullet, bulletMixed, link, table } from '../lib.mjs';
 // 일본 고학년 선물 조사(마이나비·LIMO), 일본 fotowa 숨기는 장소 설문,
 // 네이버 데이터랩(2025-10~12): 정점 12/20~23, '산타 선물'은 검색량 미미 → 제목은 '아이 크리스마스 선물'.
 
+// 2026-12-01 가격 재확인. 레고 60510은 품절이라 같은 세트의 다른 상품(9835958123, 판매자 배송)으로 교체.
+// 우봉고 간편판/오리지널 차이는 사용자 설명을 반영.
 export const slug = '아이-크리스마스-선물';
 export const title = '아이 크리스마스 선물 추천 TOP6 — 유치원생·초등학생 나이별로 이것만';
 export const description =
@@ -17,7 +19,7 @@ export const relation = ['자녀', '아들', '딸', '조카'];
 export const ageGroup = ['유아', '4세', '5세', '6세', '7세', '8세', '9세', '초등학생', '10세', '12세'];
 export const budgetTag = ['5만원이하', '10만원이하'];
 export const recipientGender = '공통';
-export const priceMin = 39400;
+export const priceMin = 44800;
 export const priceMax = 88000;
 
 export const intro =
@@ -34,11 +36,11 @@ export const blocks = [
   table(
     ['예산', '추천', '나이', '이럴 때'],
     [
-      ['3만원대', '레고 시티 크리스마스 캘린더 2026', '만 5세~초등 저학년', '12월 1일부터 매일 하나씩 열게 하고 싶을 때'],
       ['4만원대', '우봉고 보드게임', '8세~온 가족', '크리스마스 아침 다 같이 놀고 싶을 때'],
       ['4만원대', '이지드로잉 저온 3D펜', '7~12세', '만들기 좋아하는 아이 (남녀 무관)'],
-      ['5만원대', '큐블로 매직큐브 자석블럭 100p', '3~6세', '혼자 오래 집중해서 노는 장난감'],
-      ['6만원대', '브리오 스타터 여행기차 세트', '3~5세', '기차·탈것을 좋아하는 아이'],
+      ['5만원대', '레고 시티 크리스마스 캘린더 2026', '만 5세~초등 저학년', '24일까지 매일 하나씩 열게 하고 싶을 때'],
+      ['6만원대', '큐블로 매직큐브 자석블럭 100p', '3~6세', '혼자 오래 집중해서 노는 장난감'],
+      ['7만원대', '브리오 스타터 여행기차 세트', '3~5세', '기차·탈것을 좋아하는 아이'],
       ['8만원대', '마리오카트 월드 (스위치2)', '10~12세', '집에 스위치2 본체가 있을 때'],
     ]
   ),
@@ -52,7 +54,7 @@ export const blocks = [
     '다른 브랜드 사용 후기까지 이어집니다. 다만 1년 사용 후기에서는 "3세는 되어야 ' +
     '제대로 갖고 놀고, 성향에 따라 5세만 되어도 시시해한다"는 이야기도 나와서 ' +
     '3~6세 사이에 주는 게 가장 오래 씁니다. 큐블로는 국내 브랜드이고 로켓배송 ' +
-    '상품이라 늦게 사도 비교적 빨리 받을 수 있습니다. 56,600원.'
+    '상품이라 늦게 사도 비교적 빨리 받을 수 있습니다. 69,700원.'
   ),
 
   h3('3~5세, 기차를 좋아한다면 "브리오 기차 세트"'),
@@ -61,7 +63,7 @@ export const blocks = [
     '크리스마스 선물 후기에 계속 등장합니다. 일본 설문에서도 기차 장난감(프라레일)이 ' +
     '"가장 좋아한 선물" 3위였습니다. 브리오는 원목 트랙이라 오래 쓰고, 나중에 다른 ' +
     '브리오 트랙을 사서 이어 붙일 수 있어 다음 해 선물로도 이어집니다. 스타터 ' +
-    '여행기차 세트는 처음 시작하기 좋은 구성입니다. 69,960원.'
+    '여행기차 세트는 처음 시작하기 좋은 구성입니다. 71,140원.'
   ),
 
   h3('만 5세~초등 저학년, 12월이 통째로 선물이 되는 "레고 크리스마스 캘린더"'),
@@ -69,10 +71,10 @@ export const blocks = [
     '24개의 작은 칸을 12월 1일부터 하루에 하나씩 열어 조립하는 캘린더입니다. ' +
     '영화에서 보던 크리스마스 느낌이 나서 아이들이 특히 좋아합니다. 이 가이드를 ' +
     '만든 저희 집 아이도 초등 저학년 때 무척 좋아했습니다. 대신 12월 1일부터 ' +
-    '열어야 하니 11월 안에 미리 준비해야 하고, 시즌 한정 상품이라 늦으면 원하는 ' +
+    '여는 상품이라 미리 준비하는 게 좋고(늦게 받았다면 지난 칸을 한 번에 열어도 됩니다), 시즌 한정이라 늦으면 원하는 ' +
     '테마를 못 구할 수 있습니다. 시티판의 권장 연령은 만 5세 이상입니다. 공주·인형 ' +
     '놀이를 좋아하면 프렌즈판(42698), 히어로를 좋아하면 마블판(76340)도 있습니다. ' +
-    '39,400원(시티 60510).'
+    '53,070원(시티 60510). 판매자 배송이라 도착 예정일을 확인하세요.'
   ),
 
   h3('7~12세, 만드는 걸 좋아한다면 "저온 3D펜"'),
@@ -92,7 +94,9 @@ export const blocks = [
     '형제가 있다면 각자 선물에 보드게임 하나를 공동 선물로 더하면 다툼이 줄어든다는 ' +
     '후기도 있습니다. 글을 읽지 않아도 되는 게임이라 나이 차이가 나는 형제도 함께 ' +
     '할 수 있습니다. 일본의 고학년 선물 조사에도 보드게임이 꾸준히 들어갑니다. ' +
-    '44,800원.'
+    '같은 이름의 저렴한 간편판은 1인용에 가깝고 휴대하기 좋은 구성이라, 온 가족이 함께 ' +
+    '하려면 구성품이 제대로 갖춰지고 4명까지 할 수 있는 오리지널을 고르세요. ' +
+    '44,800원(오리지널).'
   ),
 
   h3('10~12세, 스위치2가 있는 집이라면 "마리오카트 월드"'),
@@ -108,7 +112,7 @@ export const blocks = [
   bullet('택배 상자부터 치우세요 — 상자에 상품명과 사진이 그대로 찍혀 오는 경우가 많습니다. 실제로 상자에 적힌 상품명 때문에 들켰다는 후기가 있습니다. 아이가 보기 전에 상자를 정리해 두세요.'),
   bullet('옷장은 아이도 먼저 뒤집니다 — 일본 설문에서 부모가 선물을 가장 많이 숨기는 곳은 붙박이장·옷장이었는데, 미국 조사에서는 아이들이 가장 먼저 찾아보는 곳도 옷장이었습니다. 여러 곳에 나눠 숨겼다면 어디에 뒀는지 적어 두세요.'),
   bullet('들켰을 때는 — 일본 부모들이 가장 많이 쓴 대답은 "산타 할아버지가 미리 맡겨 두셨대"였습니다.'),
-  bullet('늦게 산다면 로켓배송부터 — 크리스마스 선물 검색은 12월 20~23일에 가장 많습니다. 이때 주문한다면 위 추천 중 로켓배송 상품(1~5번)부터 보세요.'),
+  bullet('늦게 산다면 로켓배송부터 — 크리스마스 선물 검색은 12월 20~23일에 가장 많습니다. 이때 주문한다면 위 추천 중 로켓배송 상품(1·2·4·5번)부터 보세요.'),
   bullet('포장은 과하지 않게 — 화려한 포장보다 아이가 직접 뜯는 재미를 살린 포장이 반응이 더 좋았다는 후기가 있습니다.'),
 
   h2('어린이집·유치원 산타 행사 선물은 기준이 다릅니다'),
@@ -140,13 +144,13 @@ export const blocks = [
 
   h2('자주 묻는 질문'),
   h3('아이가 산타에게 뭘 받고 싶은지 어떻게 알아내나요?'),
-  p('가장 확실한 방법은 미리 물어보는 것입니다. 일본의 선물 조사에서도 "본인에게 미리 묻는 게 제일 확실하다"는 의견이 가장 많았습니다. 산타에게 편지를 쓰게 하면 자연스럽게 알 수 있고, 11월 안에 받아 두면 레고 캘린더처럼 미리 준비해야 하는 선물도 놓치지 않습니다.'),
+  p('가장 확실한 방법은 미리 물어보는 것입니다. 일본의 선물 조사에서도 "본인에게 미리 묻는 게 제일 확실하다"는 의견이 가장 많았습니다. 산타에게 편지를 쓰게 하면 자연스럽게 알 수 있고, 일찍 받아 두면 품절이나 배송 지연 없이 준비할 수 있습니다.'),
   h3('아이 크리스마스 선물 예산은 얼마가 적당한가요?'),
-  p('정해진 답은 없습니다. 일본에서는 초등학생 생일선물 예산을 5,000엔 안팎으로 잡는 집이 많다는 조사가 있고, 이 가이드의 추천 상품은 3만원대부터 8만원대까지입니다. 게임기·태블릿처럼 큰 선물은 산타 선물과 따로 생각하는 게 부담이 덜합니다.'),
+  p('정해진 답은 없습니다. 일본에서는 초등학생 생일선물 예산을 5,000엔 안팎으로 잡는 집이 많다는 조사가 있고, 이 가이드의 추천 상품은 4만원대부터 8만원대까지입니다. 게임기·태블릿처럼 큰 선물은 산타 선물과 따로 생각하는 게 부담이 덜합니다.'),
   h3('형제자매가 있으면 선물을 어떻게 나누나요?'),
   p('각자 선물을 하나씩 주고, 함께 쓰는 보드게임을 공동 선물로 하나 더하는 방법이 있습니다. 실제로 이렇게 하면 다툼이 줄어든다는 후기가 있습니다.'),
   h3('12월 20일이 지났는데 아직 못 샀어요.'),
-  p('위 추천 중 1~5번은 로켓배송 상품입니다. 레고 캘린더는 12월 1일부터 여는 상품이지만 늦게 받았다면 25일까지 하루에 몇 칸씩 열어도 아이들은 충분히 즐깁니다.'),
+  p('위 추천 중 1·2·4·5번은 로켓배송 상품입니다. 레고 캘린더는 판매자 배송이니 도착 예정일을 확인하세요. 12월 1일부터 여는 상품이지만 늦게 받았다면 25일까지 하루에 몇 칸씩 열어도 아이들은 충분히 즐깁니다.'),
 
   h2('관련 가이드'),
   bullet('크리스마스 선물: 받는 사람이 정해지지 않았다면'),
@@ -160,7 +164,7 @@ export const products = [
   {
     rank: 1,
     name: '큐블로 매직큐브 자석블럭 100p MC100C',
-    price: 56600,
+    price: 69700,
     pros: '3~6세. 크리스마스 선물 후기가 해마다 반복되는 장난감. 국내 브랜드, 로켓배송.',
     imageUrl: 'https://ads-partners.coupang.com/image1/WXngsTtlxqdEcpA2WRdKnBvPMBV84tAcSQEhgsUG-S8w2jWiRBF22gRQ8kbfyo1QcP6mo4d9vtDMp2iZUx6391vn0R7mVcz1w9ekzf5ktunOzNItWswiV0p5cbFqbkyT0yQOFt7gRm-QzOfCHAQ4AB9xpHc5rA7FU_99Zox55PaQtZM_bEN9_3xRvcsHhz1flHmENNqU8oZbSfuap456cLBMRzs3ngKmrR-T24DoKglT35fzT7ZFuPsx0gQv9sl-Eba7hZLcghPbzoCN0yBzeEz_Cy6Zs8-r6KJs-1f8gVo866rifFI3lN_-Ni-JOjnaInP25mzln8jCEEjNL24jdSIwbKkxYaHUDUI-mdDgFbyK7vlxjR65pPCLEyTPAnrtUbIlmB5NfB1opeQLU8-B_-lkemB2HSAk9WgY9mcmDo2yAG8d6D9c9ETxEIxogXz3S1oIm-rsqY3ZcC1A7C7flRyf642iI66YuSNbFz4VGQ2c1rjyhH6XxA8ATaEWp75kvYgvSUGMiOE=',
     coupangUrl: 'https://link.coupang.com/a/itUZNvQsW4',
@@ -169,7 +173,7 @@ export const products = [
   {
     rank: 2,
     name: '브리오 스타터 여행기차 세트 36079',
-    price: 69960,
+    price: 71140,
     pros: '3~5세. 원목 트랙이라 오래 쓰고 다른 브리오 트랙과 이어 확장 가능. 로켓배송.',
     imageUrl: 'https://ads-partners.coupang.com/image1/OAF_8JqyKui9fog1OB99l0Cb2VBR5FI5TBPwiA6XZ70ND8LcGqfLStCQxKHW966ftJ_qMrQb3F9OBU1HjkC8ERSWNq-IPSaoGYkzbI1h1VBzzIh6wXty3oCbmPg1vN81bMvJy7PDu7u2ll-WdjXn0F9FZJqkwwLsYTKA0Feq0wVtT9WIeEdQvdtZvZx_6pmxbkkVLNdtfq9I9IhzcW7hkn0spwLvPF6jmCl4JYzEPdW3VkBuHnwiWNCTumh0hvHziy6vF8ddbsP4KPCdv8yfUo02DW7vP5HSgcmw-jweogGK28lG5YsvhWVdPZBNwCMm2wCjDbb-Sgt0kXu7foMBbRwmrqSH-IfQavSVR83MlXRk0GDcRwAC6_yAtf0E7vFYFhs-xGP4P4b3oTTGfrWyYMSaQke2DdRJ7jqRDNlgwFGEtgIiQ34yepoARFlYqcI3inSkw0ZTQtapVp7Ht5QRyapDLH4PEOImRtcu3qFUtM-1K0nFuj-TwTDzUEUpNynsJ7III8BTmVgT5OZMns2e',
     coupangUrl: 'https://link.coupang.com/a/itUZNCwudg',
@@ -178,10 +182,10 @@ export const products = [
   {
     rank: 3,
     name: '레고 시티 크리스마스 캘린더 2026 60510',
-    price: 39400,
-    pros: '만 5세 이상. 12월 1일부터 24일간 매일 한 칸씩. 11월 안에 준비해야 함. 로켓배송.',
-    imageUrl: 'https://ads-partners.coupang.com/image1/sRct5RI_NW57GQ2NscLZEmd1wu0UPxnJxaENbzrwtZFlFJRO_p_H7KxILFFULr3ualYwhwtwS4MndA2nRRK7-qeKgtENZwwon8C0C2oUJwDzSiapK6NTiL41SdBaH5Ed84g-EZfOEpfHZ2aPpFiBnzrYb6tU5JjgyLwY1j7zk2J83qSWGOFuKIGreTMdXTotGup7kH74wI6I00Gzt3HUt3Wdpok0m0iZVmq1B7oGFPOh0lNO4b4N65dVVTFG8YlE9WpgJ2DflIOtexXev0iojJ0dWm2dwM7rV0O-vKSjwWolHPNNTILwEriZIhOlwEGqUt240cK-xMWHjn5aY8SROU73116lOPRXpQR_xZu5QXYdNIb_3glSh30XlV8v30dkFoS_tn3pTQNykZS9W6iR2A-yMbu3JGJHM8q3V6q7_uSlb7x8wZwAVpcg99jis6XKC-30DiYjsL-D7Kc1WQvp83O8_9HM9HSu3UzIdJIRpLkm0nblu3aeBL3l7jY_RhGi_Bh-NhEnPFNneCK4TfZ8n5M=',
-    coupangUrl: 'https://link.coupang.com/a/itUZNGUO1A',
+    price: 53070,
+    pros: '만 5세 이상. 24일까지 매일 한 칸씩. 판매자 배송이라 도착일 확인.',
+    imageUrl: 'https://ads-partners.coupang.com/image1/1H0UoV39QPYcoP_M1LKglDlXo4-vKhtA_1wZlkg2yroP_cYdYkPNQii5Hl_X2rWmKZLBUX4Qctgf2YUSM-7cnMYnRuDyj-dnYbXOVTVnw7gAeIsvaRWcOI-nIgRpZtkSAB2xHqaUkUeNIEK5jA4q_zh3_S9osCQESB6tRLe5X3t-LAO3WO8uJET0421jzSEx5-GlZvivklynRLFGIBZ7RS82godnfhhc5WSTe3tdqb6OuGffTgBrNxpdBY2gp4mFr5Z_XkdKV20MoIa0sh2emOjxycmwhQhiOaj83iaZhmmqcQppIaDQHjdyOno7wMS5AG5f3bhihm54OvEoyuX4MTCVbwh-j0fUknLDPTzw6V8O_9Sgphdvz-Cm_uxv4PdY4U0d1heXH6bkOZsZM2nFKmP7lZK6tOdFHjpuCZL4uTbC9HYenXJiW-cSpJDfr78asOXFF4m7vUCSfWrqCvE6-zwF4Mk9cMQeuIbscH73lPik-vsUTZ5Dw0vpB5qLQZVzQ2-ffHqmdC4F6iunkZBRmnl8IHRtvxNz0FY3e8AV0eQnpA==',
+    coupangUrl: 'https://link.coupang.com/a/i7bjBlRQWa',
     naverUrl: null,
   },
   {
