@@ -9,13 +9,19 @@ import { getGiftGuides } from '../lib/notion';
 
 const guides = await getGiftGuides();
 const sorted = [...guides].sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
-const featured = sorted.slice(0, 12);
-
 // ── 크리스마스 시즌 영역 (2026-12-25까지) ──
 // 정적 빌드라 빌드 시점 분기만으로는 12/26에 안 내려간다. 빌드에서 한 번 거르고,
 // 이미 배포된 HTML은 아래 is:inline 스크립트가 브라우저 시각으로 한 번 더 지운다.
 const XMAS_END = '2026-12-26T00:00:00+09:00';
-const xmasGuides = ['크리스마스-선물', '아이-크리스마스-선물', '3만원이하-선물']
+const xmasSlugs = ['크리스마스-선물', '아이-크리스마스-선물', '3만원이하-선물', '크리스마스-배송-마감'];
+
+// 인기 가이드는 updatedAt 순이라 시즌 글을 갱신할수록 위로 올라온다.
+// 시즌 영역과 중복 노출되고, 12/26 이후에도 크리스마스 글이 홈 상단에 남으므로
+// 크리스마스 전용 글은 날짜와 무관하게 여기서 뺀다(3만원이하-선물은 일반 글이라 유지).
+const xmasOnly = new Set(['크리스마스-선물', '아이-크리스마스-선물', '크리스마스-배송-마감']);
+const featured = sorted.filter(g => !xmasOnly.has(g.slug)).slice(0, 12);
+
+const xmasGuides = xmasSlugs
   .map(slug => guides.find(g => g.slug === slug))
   .filter(g => g !== undefined);
 const showXmas = Date.now() < Date.parse(XMAS_END) && xmasGuides.length > 0;

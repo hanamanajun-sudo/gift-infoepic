@@ -17,7 +17,7 @@ export const description =
 export const occasion = ['크리스마스'];
 export const relation = ['여자친구', '남자친구', '엄마', '아빠', '친구'];
 export const ageGroup = [];
-export const budgetTag = ['3만원이하', '5만원이하', '10만원이하'];
+export const budgetTag = ['3만원이하', '5만원이하']; // 2026-12-01: 면도기 103,550원으로 10만원이하 제외
 export const interests = ['생활'];
 export const recipientGender = '공통';
 export const priceMin = 20070;
@@ -126,6 +126,11 @@ export const blocks = [
   ),
 
   h2('주문은 언제까지 해야 하나요'),
+  bulletMixed(
+    '택배사별 공휴일 운영과 출고 역산은 ',
+    link('크리스마스 배송 마감 가이드', 'https://gift.infoepic.com/선물/크리스마스-배송-마감/'),
+    '에서 날짜별로 정리했습니다.'
+  ),
   bullet('올해 크리스마스는 금요일입니다. 12월 셋째 주부터 택배가 몰리고 주말이 끼어, 판매자 배송 상품은 25일 전 도착을 장담하기 어렵습니다.'),
   bullet('판매자 배송 상품(머플러·록시땅 핸드크림·하리보 캘린더·레고 캘린더)은 12월 둘째 주까지 주문하는 것이 안전합니다.'),
   bullet('12월 20일이 지났다면 로켓배송 상품(가죽장갑·발마사지기·면도기·오르골 워터볼)에서 고르세요.'),
@@ -155,6 +160,7 @@ export const blocks = [
   p('위 추천 중 가죽장갑·발마사지기·면도기·오르골 워터볼은 로켓배송 상품입니다. 결제 전에 도착 예정일을 꼭 확인하세요.'),
 
   h2('관련 가이드'),
+  bullet('크리스마스 배송 마감: 로켓배송·택배사별 공휴일 운영과 출고 역산'),
   bullet('아이 크리스마스 선물: 유치원생·초등학생 나이별 TOP6'),
   bullet('여자친구 생일선물: 연인 선물을 더 넓게 보고 싶다면'),
   bullet('남자친구 생일선물: 연인 선물을 더 넓게 보고 싶다면'),

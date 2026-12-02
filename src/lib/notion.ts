@@ -175,7 +175,22 @@ const HIGHLIGHT_CLASS: Record<string, string> = {
 };
 
 // ── 리치텍스트 → HTML ─────────────────────────────────────────────────────
-function richTextToHtml(richText: any[]): string {
+// 본문 리치텍스트 링크 중 자기 사이트(gift.infoepic.com)로 가는 것은 내부 이동이다.
+// 새 탭·noreferrer로 열면 세션이 끊기고 GA4 internal_link 집계에서도 빠지므로
+// 상대경로·같은 탭으로 바꾸고 관련 가이드 불릿과 같은 이벤트를 남긴다(position만 'inline').
+const SITE_ORIGIN = "https://gift.infoepic.com";
+function linkHtml(href: string, text: string, fromSlug: string): string {
+  if (!href.startsWith(SITE_ORIGIN + "/")) {
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  }
+  const path = href.slice(SITE_ORIGIN.length);
+  const toMatch = decodeURI(path).match(/^\/선물\/([^/]+)\/?$/);
+  const to = toMatch ? toMatch[1] : decodeURI(path);
+  const onclick = `gtag('event','internal_link',{'from':'${fromSlug}','to':'${to.replace(/'/g, "")}','position':'inline'})`;
+  return `<a href="${path}" onclick="${onclick}">${text}</a>`;
+}
+
+function richTextToHtml(richText: any[], fromSlug = ""): string {
   return (richText ?? []).map((r: any) => {
     let text = (r.plain_text ?? "")
       .replace(/&/g, "&amp;")
@@ -186,7 +201,7 @@ function richTextToHtml(richText: any[]): string {
     if (r.annotations?.code) text = `<code>${text}</code>`;
     const hlClass = HIGHLIGHT_CLASS[r.annotations?.color];
     if (hlClass) text = `<mark class="${hlClass}">${text}</mark>`;
-    if (r.href) text = `<a href="${r.href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+    if (r.href) text = linkHtml(r.href, text, fromSlug);
     return text;
   }).join("");
 }
@@ -236,7 +251,7 @@ function trackedLink(toSlug: string, label: string, fromSlug: string): string {
 
 function linkifyRelatedBullet(richText: any[], guides: { slug: string; title: string }[], fromSlug: string): string {
   const text = plainText(richText);
-  if (!text.trim()) return richTextToHtml(richText);
+  if (!text.trim()) return richTextToHtml(richText, fromSlug);
   const slugSet = new Set(guides.map((g) => g.slug));
 
   const colonIdx = text.indexOf(":");
@@ -251,11 +266,11 @@ function linkifyRelatedBullet(richText: any[], guides: { slug: string; title: st
       const linked = parts.map((p, i) => trackedLink(resolved[i]!, escapeHtml(p), fromSlug)).join(" · ");
       return `${linked}${escapeHtml(rest)}`;
     }
-    return richTextToHtml(richText);
+    return richTextToHtml(richText, fromSlug);
   }
 
   const slug = resolveGuideSlug(head, slugSet, guides);
-  if (!slug) return richTextToHtml(richText);
+  if (!slug) return richTextToHtml(richText, fromSlug);
   return `${trackedLink(slug, escapeHtml(head), fromSlug)}${escapeHtml(rest)}`;
 }
 
@@ -278,7 +293,7 @@ function cacheBlocksToHtml(blocks: any[], guides: { slug: string; title: string 
 
     switch (block.type) {
       case "paragraph": {
-        const text = richTextToHtml(block.paragraph?.rich_text ?? []);
+        const text = richTextToHtml(block.paragraph?.rich_text ?? [], fromSlug);
         if (text.trim()) html += `<p>${text}</p>\n`;
         break;
       }
@@ -301,13 +316,13 @@ function cacheBlocksToHtml(blocks: any[], guides: { slug: string; title: string 
       case "bulleted_list_item": {
         if (!inBulletList) { html += "<ul>\n"; inBulletList = true; }
         const bulletRt = block.bulleted_list_item?.rich_text ?? [];
-        const bulletHtml = inRelatedSection ? linkifyRelatedBullet(bulletRt, guides, fromSlug) : richTextToHtml(bulletRt);
+        const bulletHtml = inRelatedSection ? linkifyRelatedBullet(bulletRt, guides, fromSlug) : richTextToHtml(bulletRt, fromSlug);
         html += `<li>${bulletHtml}</li>\n`;
         break;
       }
       case "numbered_list_item": {
         if (!inNumberedList) { html += "<ol>\n"; inNumberedList = true; }
-        html += `<li>${richTextToHtml(block.numbered_list_item?.rich_text ?? [])}</li>\n`;
+        html += `<li>${richTextToHtml(block.numbered_list_item?.rich_text ?? [], fromSlug)}</li>\n`;
         break;
       }
       case "image": {
@@ -325,7 +340,7 @@ function cacheBlocksToHtml(blocks: any[], guides: { slug: string; title: string 
         children.forEach((rowBlock: any, i: number) => {
           const cells: any[][] = rowBlock.table_row?.cells ?? [];
           const cellTag = hasHeader && i === 0 ? "th" : "td";
-          const cellsHtml = cells.map((cell) => `<${cellTag}>${richTextToHtml(cell)}</${cellTag}>`).join("");
+          const cellsHtml = cells.map((cell) => `<${cellTag}>${richTextToHtml(cell, fromSlug)}</${cellTag}>`).join("");
           rowsHtml += `<tr>${cellsHtml}</tr>\n`;
         });
         html += `<table>\n${rowsHtml}</table>\n`;
@@ -335,10 +350,10 @@ function cacheBlocksToHtml(blocks: any[], guides: { slug: string; title: string 
         html += "<hr>\n";
         break;
       case "quote":
-        html += `<blockquote>${richTextToHtml(block.quote?.rich_text ?? [])}</blockquote>\n`;
+        html += `<blockquote>${richTextToHtml(block.quote?.rich_text ?? [], fromSlug)}</blockquote>\n`;
         break;
       case "callout":
-        html += `<blockquote>${richTextToHtml(block.callout?.rich_text ?? [])}</blockquote>\n`;
+        html += `<blockquote>${richTextToHtml(block.callout?.rich_text ?? [], fromSlug)}</blockquote>\n`;
         break;
     }
   }
@@ -368,7 +383,7 @@ async function blocksToHtml(blocks: any[], notion: Client, guides: { slug: strin
 
     switch (block.type) {
       case "paragraph": {
-        const text = richTextToHtml(block.paragraph?.rich_text ?? []);
+        const text = richTextToHtml(block.paragraph?.rich_text ?? [], fromSlug);
         if (text.trim()) html += `<p>${text}</p>\n`;
         break;
       }
@@ -391,13 +406,13 @@ async function blocksToHtml(blocks: any[], notion: Client, guides: { slug: strin
       case "bulleted_list_item": {
         if (!inBulletList) { html += "<ul>\n"; inBulletList = true; }
         const bulletRt = block.bulleted_list_item?.rich_text ?? [];
-        const bulletHtml = inRelatedSection ? linkifyRelatedBullet(bulletRt, guides, fromSlug) : richTextToHtml(bulletRt);
+        const bulletHtml = inRelatedSection ? linkifyRelatedBullet(bulletRt, guides, fromSlug) : richTextToHtml(bulletRt, fromSlug);
         html += `<li>${bulletHtml}</li>\n`;
         break;
       }
       case "numbered_list_item": {
         if (!inNumberedList) { html += "<ol>\n"; inNumberedList = true; }
-        html += `<li>${richTextToHtml(block.numbered_list_item?.rich_text ?? [])}</li>\n`;
+        html += `<li>${richTextToHtml(block.numbered_list_item?.rich_text ?? [], fromSlug)}</li>\n`;
         break;
       }
       case "image": {
@@ -415,7 +430,7 @@ async function blocksToHtml(blocks: any[], notion: Client, guides: { slug: strin
         rowsResp.results.forEach((rowBlock: any, i: number) => {
           const cells: any[][] = rowBlock.table_row?.cells ?? [];
           const cellTag = hasHeader && i === 0 ? "th" : "td";
-          const cellsHtml = cells.map((cell) => `<${cellTag}>${richTextToHtml(cell)}</${cellTag}>`).join("");
+          const cellsHtml = cells.map((cell) => `<${cellTag}>${richTextToHtml(cell, fromSlug)}</${cellTag}>`).join("");
           rowsHtml += `<tr>${cellsHtml}</tr>\n`;
         });
         html += `<table>\n${rowsHtml}</table>\n`;
@@ -425,10 +440,10 @@ async function blocksToHtml(blocks: any[], notion: Client, guides: { slug: strin
         html += "<hr>\n";
         break;
       case "quote":
-        html += `<blockquote>${richTextToHtml(block.quote?.rich_text ?? [])}</blockquote>\n`;
+        html += `<blockquote>${richTextToHtml(block.quote?.rich_text ?? [], fromSlug)}</blockquote>\n`;
         break;
       case "callout":
-        html += `<blockquote>${richTextToHtml(block.callout?.rich_text ?? [])}</blockquote>\n`;
+        html += `<blockquote>${richTextToHtml(block.callout?.rich_text ?? [], fromSlug)}</blockquote>\n`;
         break;
     }
   }
