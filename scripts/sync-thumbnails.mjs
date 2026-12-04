@@ -30,6 +30,9 @@ const NOTION_API_KEY = process.env.NOTION_API_KEY;
 const GUIDES_DB = process.env.NOTION_GUIDES_DB_ID;
 const PRODUCTS_DB = process.env.NOTION_PRODUCTS_DB_ID;
 const SITE = 'https://gift.infoepic.com';
+// 쿠팡 AI 이용 정책(2026-12-04 시행)은 자동화 수단의 신원 은폐를 금지한다.
+// 상품 이미지(파트너스 API가 준 ads-partners.coupang.com URL)는 브라우저 UA로 위장하지 않고 정직하게 밝혀서 받는다.
+const FETCH_UA = 'gift-infoepic-thumbnail-sync/1.0 (+https://gift.infoepic.com)';
 const THUMB_DIR = join(ROOT, 'public', 'thumbnails');
 const MANIFEST_PATH = join(ROOT, 'src', 'data', 'thumbnail-manifest.json');
 
@@ -106,7 +109,7 @@ async function main() {
     }
 
     try {
-      const res = await fetch(desiredUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      const res = await fetch(desiredUrl, { headers: { 'User-Agent': FETCH_UA } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = Buffer.from(await res.arrayBuffer());
       const resized = await sharp(buf)

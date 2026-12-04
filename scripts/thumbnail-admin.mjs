@@ -278,7 +278,8 @@ const server = createServer(async (req, res) => {
         if (!match) return send(res, 400, '잘못된 이미지 데이터');
         buffer = Buffer.from(match[1], 'base64');
       } else {
-        const r = await fetch(data.url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+        // 브라우저 UA 위장 금지(쿠팡 AI 이용 정책 2026-12-04 — 신원 은폐 금지). 정직한 식별자로 받는다.
+        const r = await fetch(data.url, { headers: { 'User-Agent': 'gift-infoepic-thumbnail-admin/1.0 (+https://gift.infoepic.com)' } });
         if (!r.ok) return send(res, 400, `이미지 URL 요청 실패 (HTTP ${r.status})`);
         buffer = Buffer.from(await r.arrayBuffer());
       }
