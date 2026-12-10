@@ -7,6 +7,7 @@ import type { Product } from '../../lib/notion';
 import { searchCoupangProducts } from '../../lib/coupang';
 import { getRelatedGroups, getInlineSuggestion, getAgeSwitcherChips, getBudgetSwitcherChips } from '../../lib/related';
 import SwitcherChips from '../../components/SwitcherChips.astro';
+import GamePromoBanner from '../../components/GamePromoBanner.astro';
 
 export const getStaticPaths = async () => {
   const guides = await getGiftGuides();
@@ -365,6 +366,9 @@ const primaryLink = (product: Product) =>
       ))}
     </section>
   )}
+
+  <!-- ── 앱 소개 배너 (세계일주 · SNS 극락/나락) ── -->
+  <GamePromoBanner />
 </GuideLayout>
 
 <style>

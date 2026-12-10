@@ -1,0 +1,279 @@
+---
+/**
+ * 「나 대신 세계일주」·「SNS 극락/나락 시뮬레이터」 앱 소개 배너.
+ * 선물 가이드 상세 페이지 하단(연관 가이드 아래·푸터 위)에 2열로 노출된다.
+ *
+ * - 외부 이미지 의존 없이 저장소에 포함한 공식 앱 아이콘(public/images/games/*)만 쓴다.
+ * - 쿠팡 파트너스 링크·대가성 문구·기존 계측에는 손대지 않는다(이 컴포넌트는 자체 링크만 가진다).
+ * - 라벨은 「모바일 게임 · Android」 톤만 사용한다.
+ */
+interface Game {
+  name: string;
+  iconBase: string;
+  alt: string;
+  description: string;
+  chips: string[];
+  url: string;
+}
+
+const GAMES: Game[] = [
+  {
+    name: '나 대신 세계일주',
+    iconBase: '/images/games/walkworld-icon',
+    alt: '「나 대신 세계일주」 앱 아이콘',
+    description:
+      '출발지와 가고 싶은 곳을 지도에서 콕 찍으면, 여행자가 실제 도로를 따라 알아서 걸어가요. 앱을 꺼 둬도 매일 아침 여행일지가 도착하는 힐링 방치형 게임입니다.',
+    chips: ['광고 없음', '과금 없음', '회원가입 없음'],
+    url: 'https://play.google.com/store/apps/details?id=com.hanamanajun.walkworld',
+  },
+  {
+    name: 'SNS 극락/나락 시뮬레이터',
+    iconBase: '/images/games/sns-simulator-icon',
+    alt: '「SNS 극락/나락 시뮬레이터」 앱 아이콘',
+    description:
+      '글 한 줄로 시작해 스튜디오·사무실·빌딩까지 키우는 SNS 크리에이터 성장 게임이에요. 오늘 올린 글이 극락일지 나락일지, 반응은 올려봐야 알 수 있어요.',
+    chips: ['회원가입 없음', '무료', '기록은 기기 저장'],
+    url: 'https://play.google.com/store/apps/details?id=com.ktoolu.simsns',
+  },
+];
+---
+
+<section class="game-promo" aria-labelledby="game-promo-title">
+  <header class="game-promo-header">
+    <p class="game-promo-eyebrow">
+      <i class="ti ti-confetti" aria-hidden="true"></i>
+      잠깐 쉬어가기
+    </p>
+    <h2 id="game-promo-title" class="game-promo-title">선물 고르는 사이, 한 판 어때요?</h2>
+    <p class="game-promo-lead">
+      고르다 지칠 때 머리 식히기 좋은 안드로이드 게임 두 가지예요. 둘 다 회원가입 없이 바로 시작할 수 있어요.
+    </p>
+  </header>
+
+  <ul class="game-grid">
+    {GAMES.map((game) => (
+      <li class="game-card">
+        <div class="game-card-head">
+          <picture>
+            <source srcset={`${game.iconBase}.webp`} type="image/webp" />
+            <img
+              class="game-icon"
+              src={`${game.iconBase}.png`}
+              alt={game.alt}
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="game-card-titles">
+            <p class="game-card-label">모바일 게임 · Android</p>
+            <h3 class="game-card-title">{game.name}</h3>
+          </div>
+        </div>
+
+        <p class="game-card-desc">{game.description}</p>
+
+        <ul class="game-chips">
+          {game.chips.map((chip) => <li>{chip}</li>)}
+        </ul>
+
+        <a class="game-cta" href={game.url} target="_blank" rel="noopener noreferrer">
+          Google Play에서 보기
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="game-note">게임 소개와 정보 표기는 Google Play 스토어 등록 내용을 기준으로 했어요.</p>
+</section>
+
+<style>
+  .game-promo {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 2px solid var(--color-border-subtle);
+
+    /* 라벨·아이브로우 색: 다크 모드에서 --color-primary-dark(#6D28D9)는 배경과 구분되지 않으므로 따로 둔다 */
+    --game-accent-text: var(--color-primary-dark);
+    --game-accent-bg: var(--color-primary-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .game-promo {
+      --game-accent-text: #C4B5FD;
+    }
+  }
+
+  .game-promo-header {
+    margin-bottom: var(--space-5);
+  }
+
+  .game-promo-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px 10px;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--game-accent-bg);
+    color: var(--game-accent-text);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+  }
+
+  .game-promo-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-2);
+    word-break: keep-all;
+  }
+
+  .game-promo-lead {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+    word-break: keep-all;
+  }
+
+  /* 모바일 1열 → 768px 이상 2열 */
+  .game-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .game-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .game-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .game-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .game-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .game-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    object-fit: cover;
+  }
+
+  .game-card-titles {
+    min-width: 0;
+  }
+
+  .game-card-label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--game-accent-text);
+    letter-spacing: 0.02em;
+  }
+
+  .game-card-title {
+    margin-top: 2px;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    word-break: keep-all;
+  }
+
+  .game-card-desc {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+    word-break: keep-all;
+  }
+
+  .game-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .game-chips li {
+    padding: 2px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-subtle);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.6;
+  }
+
+  .game-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .game-cta:hover {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+
+  .game-cta i {
+    font-size: 0.9em;
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+  }
+
+  .game-cta:hover i {
+    color: var(--color-text-on-primary);
+  }
+
+  .game-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-light);
+    word-break: keep-all;
+  }
+</style>
