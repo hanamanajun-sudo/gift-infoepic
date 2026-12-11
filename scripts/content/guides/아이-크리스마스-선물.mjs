@@ -44,8 +44,32 @@ export const blocks = [
       ['8만원대', '마리오카트 월드 (스위치2)', '10~12세', '집에 스위치2 본체가 있을 때'],
     ]
   ),
+  bulletMixed(
+    '예산을 먼저 정했다면 ',
+    link('1만원 이하 선물', 'https://gift.infoepic.com/선물/1만원이하-선물/'),
+    ' · ',
+    link('3만원 이하 선물', 'https://gift.infoepic.com/선물/3만원이하-선물/'),
+    ' · ',
+    link('5만원 이하 선물', 'https://gift.infoepic.com/선물/5만원이하-선물/'),
+    '에서 가격대별로 더 볼 수 있습니다.'
+  ),
 
   h2('아이 크리스마스 선물 추천 TOP6 — 나이 순서대로'),
+  bulletMixed(
+    '나이별로 더 보고 싶다면 ',
+    link('7-9세 남자아이', 'https://gift.infoepic.com/선물/7-9세-남자아이-생일선물/'),
+    ' · ',
+    link('7-9세 여자아이', 'https://gift.infoepic.com/선물/7-9세-여자아이-생일선물/'),
+    ' · ',
+    link('10세 남자아이', 'https://gift.infoepic.com/선물/10세-남자아이-생일선물/'),
+    ' · ',
+    link('10세 여자아이', 'https://gift.infoepic.com/선물/10세-여자아이-생일선물/'),
+    ' · ',
+    link('12세 남자아이', 'https://gift.infoepic.com/선물/12세-남자아이-생일선물/'),
+    ' · ',
+    link('12세 여자아이', 'https://gift.infoepic.com/선물/12세-여자아이-생일선물/'),
+    ' 생일선물 가이드를 보세요. 생일선물 가이드지만 크리스마스에도 통하는 구성입니다.'
+  ),
 
   h3('3~6세, 혼자 오래 노는 "자석블럭"'),
   p(
