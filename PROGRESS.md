@@ -5,6 +5,7 @@
 - `아이-크리스마스-선물`: 가격대별 표 아래 1만·3만·5만원 이하 링크, 나이 순 섹션에 7-9세·10세·12세 남·여 6개 링크.
 - Notion 두 페이지는 커넥터로 직접 같은 내용을 넣었음(push.mjs 미실행). 이 커밋의 .mjs와 Notion 본문이 일치하므로 다음에 push.mjs를 돌려도 링크는 유지됨.
 - "같이 주면 좋은 것" 링크(대박 선택 제안)는 범위 밖이라 넣지 않음.
+- **주의**: 빌드는 Notion이 아니라 `src/data/notion-cache.json`의 blocks를 먼저 읽는다(`src/lib/notion.ts` loadCache). 그래서 첫 배포(0ff2dae)엔 링크가 안 보였고, 두 가이드의 캐시 blocks에 같은 블록을 직접 넣어 다시 배포함. 캐시 속 새 블록 id는 임시 값이므로 PC에서 다음에 `python scripts/dump_cache.py`를 돌리면 Notion 실제 id로 갈아끼워짐.
 
 ---
 
