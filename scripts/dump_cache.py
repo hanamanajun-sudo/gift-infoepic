@@ -8,7 +8,7 @@ Astro 빌드가 사용할 수 있는 JSON 캐시 파일을 생성한다.
 ※ 새 가이드를 Notion에 반영(push.mjs 실행)한 후 반드시 이 스크립트를 먼저 돌리고
   npm run build를 실행할 것.
 """
-import os, json, urllib.request, sys
+import os, json, time, urllib.request, urllib.error, sys
 
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,12 +34,21 @@ HEADERS = {
     'Content-Type': 'application/json'
 }
 
-def notion(path, body=None):
+def notion(path, body=None, retries=6):
     url = f'https://api.notion.com/v1/{path}'
     data = json.dumps(body, ensure_ascii=False).encode() if body else None
-    req = urllib.request.Request(url, data=data, headers=HEADERS, method='POST' if body else 'GET')
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=data, headers=HEADERS, method='POST' if body else 'GET')
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            # 429(rate limit)는 Retry-After만큼 기다렸다 다시 시도. 그 밖의 오류는 그대로 던진다.
+            if e.code != 429 or attempt == retries - 1:
+                raise
+            wait = float(e.headers.get('Retry-After') or 2 ** attempt)
+            print(f'  429 rate limit — {wait:.0f}초 후 재시도 ({attempt + 1}/{retries - 1})')
+            time.sleep(wait)
 
 def paginate(path, body=None):
     results = []
