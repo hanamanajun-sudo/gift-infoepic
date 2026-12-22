@@ -1,4 +1,4 @@
-import { h2, h3, p, bullet, table } from '../lib.mjs';
+import { h2, h3, p, bullet, table, pMixed, link } from '../lib.mjs';
 
 export const slug = '친구-생일선물';
 export const title = '친구 생일선물 추천 TOP6 — 성별을 모른다면 무난함이 먼저입니다';
@@ -101,7 +101,7 @@ export const blocks = [
   h3('성별을 안다면요?'),
   p('20대 남성 생일선물, 20대 여성 생일선물 가이드에서 더 취향에 맞는 선택지를 찾을 수 있습니다.'),
   h3('예산은 얼마가 적당한가요?'),
-  p('1만원대 후반부터 3만원대 후반까지 다양합니다. 친분 정도에 따라 조정하면 됩니다.'),
+  pMixed('1만원대 후반부터 3만원대 후반까지 다양합니다. 친분 정도에 따라 조정하면 됩니다.', ' 얼마가 적당한지 고민된다면 ', link('관계별 선물 예산 가이드 보기', 'https://gift.infoepic.com/선물/관계별-선물-예산/')),
 
   h2('관련 가이드'),
   bullet('20대 여성 생일선물: 연인 말고 친구·동료 기준'),

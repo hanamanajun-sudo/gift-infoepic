@@ -1,4 +1,4 @@
-import { h2, h3, p, bullet, table } from '../lib.mjs';
+import { h2, h3, p, bullet, table, pMixed, link } from '../lib.mjs';
 
 export const slug = '5만원이하-선물';
 export const title = '5만원 이하 선물 추천 TOP6 — 이 가격대부터는 미식 선물이 통합니다';
@@ -99,7 +99,7 @@ export const blocks = [
   h3('친구·연인·직장동료 선물을 다르게 골라야 하나요?'),
   p('사과주스·치즈·쿠키류는 관계 구분 없이 무난합니다. 연인에게는 고체향수 같은 뷰티 아이템이 좀 더 자연스럽습니다.'),
   h3('예산을 더 쓸 수 있다면요?'),
-  p('10만원 이하 선물 가이드에서 더 다양한 선택지를 볼 수 있습니다.'),
+  pMixed('10만원 이하 선물 가이드에서 더 다양한 선택지를 볼 수 있습니다.', ' 얼마가 적당한지 고민된다면 ', link('관계별 선물 예산 가이드 보기', 'https://gift.infoepic.com/선물/관계별-선물-예산/')),
 
   h2('관련 가이드'),
   bullet('3만원 이하 선물만 비교하기'),
