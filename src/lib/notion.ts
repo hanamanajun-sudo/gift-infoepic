@@ -464,9 +464,25 @@ export async function getGiftGuides(): Promise<GiftGuide[]> {
         filter: { property: "published", checkbox: { equals: true } },
         sorts: [{ property: "Title", direction: "ascending" }],
       });
-      return response.results
+      const notionGuides = response.results
         .filter((p): p is any => p.object === "page")
         .map(parseGuide);
+
+      // Notion에는 아직 없지만 레포 캐시(notion-cache.json)에만 들어 있는 가이드를 합친다.
+      // (예: Pickle이 Notion 접속 없이 .mjs·캐시로만 발행한 글. PC가 Notion 페이지를 만들고
+      // dump_cache.py를 돌리면 같은 slug가 Notion 목록에 생기므로 자동으로 중복 없이 사라진다.)
+      const cache = loadCache();
+      if (cache) {
+        const seen = new Set(notionGuides.map((g) => g.slug));
+        const cacheOnly = cache.guides
+          .filter((g: any) => !seen.has(g.slug) && Array.isArray(g.blocks) && g.blocks.length > 0)
+          .map(cacheParseGuide);
+        if (cacheOnly.length > 0) {
+          console.log(`[Notion] 캐시 전용 가이드 ${cacheOnly.length}개 합침: ${cacheOnly.map((g) => g.slug).join(", ")}`);
+          return [...notionGuides, ...cacheOnly];
+        }
+      }
+      return notionGuides;
     } catch (e) {
       console.log("[Notion] API 실패, 캐시 사용:", (e as Error).message);
     }
